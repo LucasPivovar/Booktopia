@@ -36,15 +36,15 @@
                 <form action="includes/cadastro.php" method="post">
                     <div class="form-group">
                         <label for="nome">Nome</label>
-                        <input type="text" id="nome" name="nome">
+                        <input type="text" id="nome" name="nome" required>
                     </div>
                     <div class="form-group">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email">
+                        <input type="email" id="email" name="email" required>
                     </div>
                     <div class="form-group">
                         <label for="password">Senha</label>
-                        <input type="password" id="nome" name="nome">
+                        <input type="password" id="password" name="password" required>
                     </div>
                     <button type="submit">Cadastrar</button>
                 </form>
