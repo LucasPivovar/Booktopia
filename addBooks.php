@@ -1,4 +1,8 @@
 <?php
+session_start();
+if (!isset($_SESSION['user_tipo']) || $_SESSION['user_tipo'] !== 'admin') {
+    die('Acesso negado. Apenas administradores podem acessar esta página.');
+}
 require_once "./includes/db.php"; // Certifique-se que este caminho está correto
 
 function getOptions($db, $tabela, $id_col, $nome_col)
@@ -11,6 +15,9 @@ function getOptions($db, $tabela, $id_col, $nome_col)
 <html lang="pt-br">
 
 <body>
+    <?php if (isset($_GET['status']) && $_GET['status'] == 'sucesso'): ?>
+        <div class="alert alert-success">Livro adicionado com sucesso!</div>
+    <?php endif; ?>
     <form action="includes/saveBooks.php" method="POST" enctype="multipart/form-data">
         <label>Autor:</label>
         <select name="id_autor" required>

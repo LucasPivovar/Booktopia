@@ -8,7 +8,20 @@
 </head>
 
 <body>
-    <section class="auth">
+    <section class="auth" style="margin-top: 20px;">
+        <?php if (!empty($_GET['error'])): ?>
+            <div class="alert alert-danger">
+                <?php 
+                    if ($_GET['error'] == 'invalid_credentials') echo 'Nome ou senha inválidos!';
+                    else if ($_GET['error'] == 'user_exists') echo 'Este nome ou email já está cadastrado!';
+                    else if ($_GET['error'] == 'empty_fields') echo 'Preencha todos os campos corretamente!';
+                    else echo htmlspecialchars($_GET['error']);
+                ?>
+            </div>
+        <?php endif; ?>
+        <?php if (!empty($_GET['status']) && $_GET['status'] == 'success_cadastro'): ?>
+            <div class="alert alert-success">Cadastro realizado com sucesso! Faça login abaixo.</div>
+        <?php endif; ?>
         <div class="auth-container">
             <div class="auth-header">
                 <h2>Login</h2>

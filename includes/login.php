@@ -23,7 +23,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $_SESSION['user_nome'] = $user['nome'];
         $_SESSION['user_email'] = $user['email'];
         // Note: use 'iduser' ou 'id' dependendo do nome da coluna de ID na sua tabela
-        $_SESSION['user_id'] = $user['id'] ?? $user['iduser'] ?? null; 
+        $_SESSION['user_id'] = $user['idUsuario']; 
+        $_SESSION['user_foto'] = $user['foto'] ?? 'assets/img/default-avatar.png';
+        $_SESSION['user_tipo'] = $user['tipo'];
         
         header("Location: ../index.php");
     } else {

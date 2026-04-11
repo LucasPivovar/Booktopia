@@ -26,7 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     // Insere o novo usuário (sem hash por enquanto, conforme pedido)
-    $sql = "INSERT INTO users (nome, email, senha) VALUES (?, ?, ?)";
+    $sql = "INSERT INTO users (nome, email, senha, tipo) VALUES (?, ?, ?, 'leitor')";
     $stmt = $db->prepare($sql);
     $stmt->bind_param("sss", $nome, $email, $senha);
 

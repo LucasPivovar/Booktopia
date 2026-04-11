@@ -1,4 +1,8 @@
 <?php
+session_start();
+if (!isset($_SESSION['user_tipo']) || $_SESSION['user_tipo'] !== 'admin') {
+    die('Acesso negado. Apenas administradores podem acessar esta página.');
+}
 require_once "db.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {

@@ -1,7 +1,4 @@
 <?php
-/**
- * Carrega variáveis de ambiente de um arquivo .env
- */
 function loadEnv($path)
 {
     if (!file_exists($path)) {
@@ -23,7 +20,6 @@ function loadEnv($path)
     return true;
 }
 
-// Carrega o .env localizado na raiz do projeto
 loadEnv(__DIR__ . '/../.env');
 
 $db = new mysqli(
